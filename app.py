@@ -6,7 +6,7 @@ from google.genai import types
 
 
 st.set_page_config(
-    page_title="RPG Quest & NPC Generator",
+    page_title="⚔️ RPG Quest & NPC Generator ⚔️",
     page_icon="⚔️",
     layout="wide"
 )
@@ -16,6 +16,22 @@ st.markdown(
     <style>
     [data-testid="stSidebar"] {
         background-color: #E3F2FD;
+    }
+
+    div.stButton > button[kind="primary"] {
+        background-color: #1565C0;
+        border-color: #1565C0;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+    div.stButton > button[kind="primary"]:hover {
+        background-color: #0D47A1;
+        border-color: #0D47A1;
+    }
+
+    textarea {
+        border-radius: 8px !important;
+        border: 1px solid #CFD8DC !important;
     }
     </style>
     """,
@@ -147,7 +163,12 @@ if st.button("สร้างภารกิจ", type="primary"):
 if st.session_state.quest_df is not None:
     df = st.session_state.quest_df
     st.divider()
-    
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("จำนวนภารกิจที่สร้าง", f"{len(df)} เควสต์")
+    m2.metric("แนวโลก (Genre)", genre)
+    m3.metric("เลเวลเฉลี่ยปาร์ตี้", f"Lv. {party_level}")
+
     col1, col2 = st.columns([3, 1])
     with col1:
         st.subheader("ตารางสรุปภารกิจทั้งหมด")
