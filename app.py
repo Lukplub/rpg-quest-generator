@@ -14,12 +14,6 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    [data-testid="stAppViewContainer"] {
-        background-color: #FFFDE7;
-    }
-    [data-testid="stHeader"] {
-        background-color: rgba(255, 253, 231, 0.8);
-    }
     [data-testid="stSidebar"] {
         background-color: #E3F2FD;
     }
