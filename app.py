@@ -6,7 +6,7 @@ from google.genai import types
 
 
 st.set_page_config(
-    page_title="⚔️ RPG Quest & NPC Generator ⚔️",
+    page_title="RPG Quest & NPC Generator",
     page_icon="⚔️",
     layout="wide"
 )
@@ -123,7 +123,7 @@ def generate_rpg_quests(lore_text: str, genre: str, tone: str, level: int, count
     ]
     return df
 
-st.title("RPG Quest & Encounter Generator")
+st.title("⚔️ RPG Quest & Encounter Generator ⚔️")
 st.markdown("AI สำหรับสร้างภารกิจและเหตุการณ์ในเกม RPG สำหรับการผจญภัยในเกมสวมบทบาทของของคุณ \n\nป้อนข้อมูลภูมิหลังเนื้อเรื่องโลกของคุณ หรือสถานการณ์ที่เกิดขึ้นเพื่อให้ AI วิเคราะห์และสร้างบอร์ดภารกิจพร้อมตารางข้อมูลสำหรับผู้เล่น")
 
 if "quest_df" not in st.session_state:
