@@ -31,6 +31,9 @@ with st.sidebar:
 class QuestItem(BaseModel):
     quest_name: str = Field(description="ชื่อเควสต์ที่น่าสนใจ")
     quest_type: str = Field(description="ประเภทภารกิจ เช่น ต่อสู้, สืบสวน, ผจญภัย, ไขปริศนา")
+    recommended_level: str = Field(description="เลเวลที่แนะนำสำหรับทำภารกิจนี้ เช่น เลเวล 3-5")
+    difficulty: str = Field(description="ระดับความยาก เช่น ง่าย, ปานกลาง, ยาก, ท้าทายสูง")
+    synopsis: str = Field(description="บทเนื้อเรื่องย่อและที่มาที่ไปของภารกิจนี้")
     key_npc: str = Field(description="ชื่อตัวละคร NPC สำคัญ ลักษณะเด่น และตำแหน่ง")
     npc_motivation: str = Field(description="แรงจูงใจที่แท้จริงหรือความลับของ NPC")
     conflict_or_puzzle: str = Field(description="ปมปัญหา อุปสรรค หรือปริศนาหลักที่ผู้เล่นต้องเจอ")
@@ -82,6 +85,9 @@ def generate_rpg_quests(lore_text: str, genre: str, tone: str, level: int, count
     df.columns = [
         "ชื่อภารกิจ",
         "ประเภทภารกิจ",
+        "เลเวลที่แนะนำ",
+        "ความยาก",
+        "บทเนื้อเรื่องย่อ",
         "NPC สำคัญ",
         "แรงจูงใจของ NPC",
         "ปมปัญหาหลัก",
@@ -135,7 +141,6 @@ if st.session_state.quest_df is not None:
     with col1:
         st.subheader("ตารางสรุปภารกิจทั้งหมด")
     with col2:
-        # ใช้ utf-8-sig เพื่อให้เปิดไฟล์ CSV ใน Microsoft Excel แล้วภาษาไทยไม่เพี้ยน
         csv_data = df.to_csv(index=False).encode("utf-8-sig")
         st.download_button(
             label="ดาวน์โหลดเป็นไฟล์ CSV",
@@ -150,8 +155,11 @@ if st.session_state.quest_df is not None:
     st.subheader("รายละเอียดภารกิจสำหรับผู้เล่น")
     for idx, row in df.iterrows():
         with st.expander(f"**{idx + 1}. {row['ชื่อภารกิจ']}** — `[{row['ประเภทภารกิจ']}]`"):
+            st.markdown(f"**เลเวลที่แนะนำ:** {row['เลเวลที่แนะนำ']}")
+            st.markdown(f"**ความยาก:** {row['ความยาก']}")
+            st.markdown(f"**บทเนื้อเรื่องย่อ:** {row['บทเนื้อเรื่องย่อ']}")
             st.markdown(f"**NPC สำคัญ:** {row['NPC สำคัญ']}")
-            st.markdown(f"**แรงจูงใจของ:** {row['แรงจูงใจของ NPC']}")
+            st.markdown(f"**แรงจูงใจของ NPC:** {row['แรงจูงใจของ NPC']}")
             st.markdown(f"**ปมปัญหาหลัก:** {row['ปมปัญหาหลัก']}")
             st.markdown(f"**เงื่อนไขสำเร็จ:** {row['เงื่อนไขสำเร็จ']}")
             st.markdown(f"**ของรางวัลและผลกระทบ:** {row['ของรางวัลและผลกระทบ']}")
