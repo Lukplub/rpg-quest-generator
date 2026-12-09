@@ -14,7 +14,7 @@ st.set_page_config(
 with st.sidebar:
     st.header("ตั้งค่า")
     
-    st.info("จัดทำโดย: ธนภัทร ทองสุข (รหัสนิสิต 6641054722)")
+    st.info("จัดทำโดย: ธนภัทร ทองสุข \nรหัสนิสิต 6641054722)")
     st.divider()
 
     genre = st.selectbox(
@@ -152,6 +152,6 @@ if st.session_state.quest_df is not None:
         with st.expander(f"**{idx + 1}. {row['ชื่อภารกิจ']}** — `[{row['ประเภทภารกิจ']}]`"):
             st.markdown(f"**NPC สำคัญ:** {row['NPC สำคัญ']}")
             st.markdown(f"**แรงจูงใจของ:** {row['แรงจูงใจของ NPC']}")
-            st.markdown(f"**ปมปัญหาหลัก:** {row['ปมปัญหา/ปริศนา']}")
+            st.markdown(f"**ปมปัญหาหลัก:** {row['ปมปัญหาหลัก']}")
             st.markdown(f"**เงื่อนไขสำเร็จ:** {row['เงื่อนไขสำเร็จ']}")
             st.markdown(f"**ของรางวัลและผลกระทบ:** {row['ของรางวัลและผลกระทบ']}")
