@@ -91,7 +91,7 @@ def generate_rpg_quests(lore_text: str, genre: str, tone: str, level: int, count
     return df
 
 st.title("RPG Quest & Encounter Generator")
-st.markdown("ป้อนข้อมูลภูมิหลังเนื้อเรื่องโลกของคุณ หรือสถานการณ์ที่เกิดขึ้นเพื่อให้ AI วิเคราะห์และสร้างบอร์ดภารกิจพร้อมตารางข้อมูลสำหรับ Game Master")
+st.markdown("AI สำหรับสร้างภารกิจและเหตุการณ์ในเกม RPG สำหรับการผจญภัยในเกมสวมบทบาทของของคุณ \nป้อนข้อมูลภูมิหลังเนื้อเรื่องโลกของคุณ หรือสถานการณ์ที่เกิดขึ้นเพื่อให้ AI วิเคราะห์และสร้างบอร์ดภารกิจพร้อมตารางข้อมูลสำหรับ Game Master")
 
 if "quest_df" not in st.session_state:
     st.session_state.quest_df = None
@@ -147,7 +147,7 @@ if st.session_state.quest_df is not None:
 
     st.dataframe(df, use_container_width=True, hide_index=True)
 
-    st.subheader("รายละเอียดภารกิจสำหรับ Game Master")
+    st.subheader("รายละเอียดภารกิจสำหรับผู้เล่น")
     for idx, row in df.iterrows():
         with st.expander(f"**{idx + 1}. {row['ชื่อภารกิจ']}** — `[{row['ประเภทภารกิจ']}]`"):
             st.markdown(f"**NPC สำคัญ:** {row['NPC สำคัญ']}")
