@@ -14,7 +14,7 @@ st.set_page_config(
 with st.sidebar:
     st.header("ตั้งค่า")
     
-    st.info("จัดทำโดย: ธนภัทร ทองสุข \nรหัสนิสิต 6641054722)")
+    st.info("จัดทำโดย: ธนภัทร ทองสุข \n\nรหัสนิสิต 6641054722)")
     st.divider()
 
     genre = st.selectbox(
@@ -91,7 +91,7 @@ def generate_rpg_quests(lore_text: str, genre: str, tone: str, level: int, count
     return df
 
 st.title("RPG Quest & Encounter Generator")
-st.markdown("AI สำหรับสร้างภารกิจและเหตุการณ์ในเกม RPG สำหรับการผจญภัยในเกมสวมบทบาทของของคุณ \nป้อนข้อมูลภูมิหลังเนื้อเรื่องโลกของคุณ หรือสถานการณ์ที่เกิดขึ้นเพื่อให้ AI วิเคราะห์และสร้างบอร์ดภารกิจพร้อมตารางข้อมูลสำหรับ Game Master")
+st.markdown("AI สำหรับสร้างภารกิจและเหตุการณ์ในเกม RPG สำหรับการผจญภัยในเกมสวมบทบาทของของคุณ \n\nป้อนข้อมูลภูมิหลังเนื้อเรื่องโลกของคุณ หรือสถานการณ์ที่เกิดขึ้นเพื่อให้ AI วิเคราะห์และสร้างบอร์ดภารกิจพร้อมตารางข้อมูลสำหรับผู้เล่น")
 
 if "quest_df" not in st.session_state:
     st.session_state.quest_df = None
