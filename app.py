@@ -11,6 +11,23 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown(
+    """
+    <style>
+    [data-testid="stAppViewContainer"] {
+        background-color: #FFFDE7;
+    }
+    [data-testid="stHeader"] {
+        background-color: rgba(255, 253, 231, 0.8);
+    }
+    [data-testid="stSidebar"] {
+        background-color: #E3F2FD;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
 with st.sidebar:
     st.header("ตั้งค่า")
     
