@@ -29,15 +29,15 @@ with st.sidebar:
     st.divider()
 
     genre = st.selectbox(
-        "แนวของเนื้อเรื่อง",
+        "**แนวของเนื้อเรื่อง**",
         ["Dark Fantasy", "High Fantasy", "Sci-Fi", "Cosmic Horror", "Steampunk", "Post-Apocalyptic", "Urban Fantasy", "Mystery/Thriller"]
     )
     tone = st.selectbox(
-        "บรรยากาศของการเล่น",
+        "**บรรยากาศของการเล่น**",
         ["จริงจังเกมมิ่ง", "สบาย ๆ คลายเครียด", "ผจญภัยแบบคลาสสิก", "หักมุม"]
     )
-    party_level = st.slider("ระดับเลเวลของผู้เล่น", min_value=1, max_value=20, value=5)
-    num_quests = st.slider("จำนวนภารกิจที่ต้องการสร้าง", min_value=3, max_value=10, value=5)
+    party_level = st.slider("**ระดับเลเวลของผู้เล่น**", min_value=1, max_value=20, value=5)
+    num_quests = st.slider("**จำนวนภารกิจที่ต้องการสร้าง**", min_value=3, max_value=10, value=5)
 
 class QuestItem(BaseModel):
     quest_name: str = Field(description="ชื่อเควสต์ที่น่าสนใจ")
@@ -73,7 +73,7 @@ def generate_rpg_quests(lore_text: str, genre: str, tone: str, level: int, count
     - เลเวลเฉลี่ยปาร์ตี้: {level}
     - จำนวนภารกิจที่ต้องการ: {count} ภารกิจ
 
-    ข้อมูลภูมิหลังโลก / สถานการณ์ปัจจุบัน (World Lore Input):
+    ข้อมูลภูมิหลังเนื้อเรื่องโลก / สถานการณ์ปัจจุบัน (Lore Input):
     \"\"\"{lore_text}\"\"\"
 
     คำสั่ง: วิเคราะห์ข้อความภูมิหลังโลกด้านบน แล้วสร้างภารกิจจำนวน {count} ภารกิจที่สอดคล้องกับสถานที่ เหตุการณ์ หรือกลุ่มตัวละครในเนื้อเรื่อง
@@ -120,7 +120,7 @@ default_lore = (
 )
 
 lore_input = st.text_area(
-    "ข้อมูลเนื้อเรื่องภูมิหลังโลก / เรื่องย่อเหตุการณ์:",
+    "**ข้อมูลเนื้อเรื่องภูมิหลังโลก / เรื่องย่อเหตุการณ์:**",
     value=default_lore,
     height=150,
     help="ยิ่งใส่รายละเอียดเกี่ยวกับเมือง กลุ่มผู้คนที่เกี่ยวข้อง หรือความปมขัดแย้งมากเท่าไร AI จะยิ่งสกัดข้อมูลมาสร้างภารกิจได้สมจริงมากขึ้น"
